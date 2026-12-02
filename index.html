@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>청첩장</title>
+  <meta name="description" content="저희 두 사람의 결혼식에 초대합니다.">
+  <meta property="og:title" content="청첩장">
+  <meta property="og:description" content="저희 두 사람의 결혼식에 초대합니다.">
+  <meta property="og:image" content="assets/img/05.webp">
+  <meta name="theme-color" content="#FAF7F2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- 1. 인트로(커버): 스마트폰=맨 위, PC=왼쪽 고정 -->
+  <header class="cover" id="cover">
+    <img class="cover__img" src="assets/img/05.webp" width="1024" height="1536" alt="신랑 신부가 손을 잡고 나란히 서 있는 모습" fetchpriority="high">
+    <div class="cover__text">
+      <p class="eyebrow">WEDDING INVITATION</p>
+      <h1 class="cover__names"><span>신랑</span><i aria-hidden="true">♥</i><span>신부</span></h1>
+      <p class="cover__date" data-todo="date">0000. 00. 00</p>
+    </div>
+    <a class="cover__scroll" href="#greeting" aria-label="아래로 스크롤"><span></span></a>
+  </header>
+
+  <main class="page">
+
+    <!-- 2. 인사말 -->
+    <section class="section section--sand" id="greeting">
+      <p class="eyebrow reveal">INVITATION</p>
+      <h2 class="title reveal">소중한 분들을 초대합니다</h2>
+      <figure class="photo reveal">
+        <img src="assets/img/04.webp" width="1024" height="1536" alt="웃고 있는 신랑 신부의 얼굴이 가까이 담긴 모습" loading="lazy">
+      </figure>
+      <p class="body-text reveal">
+        서로의 이름을 부르는 것만으로도<br>
+        따뜻해지는 사람을 만났습니다.<br><br>
+        오랜 시간 함께 걸어온 길 위에서<br>
+        이제 같은 곳을 바라보며<br>
+        평생을 약속하려 합니다.<br><br>
+        저희의 첫걸음을 함께 축복해 주시면<br>
+        더없는 기쁨으로 간직하겠습니다.
+      </p>
+      <p class="note reveal">※ 인사말은 예시 문구입니다. 원하시는 문구로 바꿀 수 있습니다.</p>
+    </section>
+
+    <!-- 3. 신랑·신부 소개 -->
+    <section class="section" id="couple">
+      <p class="eyebrow reveal">GROOM &amp; BRIDE</p>
+      <h2 class="title reveal">신랑 &amp; 신부</h2>
+      <div class="couple">
+        <figure class="couple__item reveal">
+          <img src="assets/img/01.webp" width="1024" height="1536" alt="검은 턱시도를 입고 미소 짓는 신랑" loading="lazy">
+          <figcaption>
+            <span class="couple__role">신랑</span>
+            <strong data-todo="groom">신랑 이름</strong>
+            <small data-todo="groom-parents">아버지 · 어머니의 아들</small>
+          </figcaption>
+        </figure>
+        <figure class="couple__item reveal">
+          <img src="assets/img/02.webp" width="1024" height="1536" alt="흰 드레스를 입고 부케를 든 신부" loading="lazy">
+          <figcaption>
+            <span class="couple__role">신부</span>
+            <strong data-todo="bride">신부 이름</strong>
+            <small data-todo="bride-parents">아버지 · 어머니의 딸</small>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. 예식 안내 -->
+    <section class="section section--sand" id="info" data-date="" data-time="">
+      <p class="eyebrow reveal">WEDDING DAY</p>
+      <h2 class="title reveal">예식 안내</h2>
+      <p class="info__date reveal" id="infoDate">0000년 0월 0일 요일</p>
+      <p class="info__time reveal" id="infoTime">오전/오후 0시 00분</p>
+      <div class="calendar reveal" id="calendar" hidden></div>
+      <p class="dday reveal" id="dday" hidden></p>
+      <p class="info__place reveal"><strong data-todo="venue">예식장 이름</strong><br><span data-todo="address">예식장 주소</span></p>
+      <button class="btn reveal" type="button" id="icsBtn">캘린더에 저장</button>
+      <p class="note reveal" id="infoNote">※ 날짜가 확정되면 달력과 D-day가 자동으로 표시됩니다.</p>
+    </section>
+
+    <!-- 5. 갤러리 -->
+    <section class="section" id="gallery">
+      <p class="eyebrow reveal">GALLERY</p>
+      <h2 class="title reveal">갤러리</h2>
+      <div class="gallery reveal" id="galleryGrid">
+        <button class="gallery__item" type="button" data-full="assets/img/03.webp" data-alt="턱시도와 드레스 차림으로 손을 잡고 선 신랑 신부" aria-label="사진 크게 보기 1">
+          <img src="assets/img/03-thumb.webp" width="540" height="810" alt="턱시도와 드레스 차림으로 손을 잡고 선 신랑 신부" loading="lazy">
+        </button>
+        <button class="gallery__item" type="button" data-full="assets/img/06.webp" data-alt="서로를 바라보며 웃고 걷는 신랑 신부" aria-label="사진 크게 보기 2">
+          <img src="assets/img/06-thumb.webp" width="540" height="810" alt="서로를 바라보며 웃고 걷는 신랑 신부" loading="lazy">
+        </button>
+        <button class="gallery__item gallery__item--wide" type="button" data-full="assets/img/07.webp" data-alt="반지를 낀 두 사람의 맞잡은 손" aria-label="사진 크게 보기 3">
+          <img src="assets/img/07-thumb.webp" width="540" height="360" alt="반지를 낀 두 사람의 맞잡은 손" loading="lazy">
+        </button>
+      </div>
+      <p class="note reveal">사진을 누르면 크게 볼 수 있습니다.</p>
+    </section>
+
+    <!-- 6. 동영상 -->
+    <section class="section section--sand" id="video">
+      <p class="eyebrow reveal">OUR STORY</p>
+      <h2 class="title reveal">우리의 이야기</h2>
+      <div class="video reveal" id="videoBox">
+        <video id="storyVideo" src="assets/video/story.mp4" poster="assets/video/story-poster.jpg" preload="none" playsinline width="1080" height="1080"></video>
+        <button class="video__play" id="videoPlay" type="button" aria-label="동영상 재생">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      <p class="note reveal">재생하면 음악과 자막이 함께 나옵니다.</p>
+    </section>
+
+    <!-- 7. 오시는 길 -->
+    <section class="section" id="location">
+      <p class="eyebrow reveal">LOCATION</p>
+      <h2 class="title reveal">오시는 길</h2>
+      <p class="info__place reveal"><strong data-todo="venue">예식장 이름</strong><br><span data-todo="address">예식장 주소</span></p>
+      <div class="map-links reveal">
+        <a class="btn" href="#" data-map="naver">네이버지도</a>
+        <a class="btn" href="#" data-map="kakao">카카오맵</a>
+        <a class="btn" href="#" data-map="tmap">티맵</a>
+      </div>
+      <dl class="transport reveal">
+        <dt>지하철</dt><dd>교통편 안내를 입력해 주세요.</dd>
+        <dt>버스</dt><dd>교통편 안내를 입력해 주세요.</dd>
+        <dt>자가용</dt><dd>주차 안내를 입력해 주세요.</dd>
+      </dl>
+    </section>
+
+    <!-- 8. 연락하기 -->
+    <section class="section section--sand" id="contact">
+      <p class="eyebrow reveal">CONTACT</p>
+      <h2 class="title reveal">연락하기</h2>
+      <div class="contact reveal">
+        <h3>신랑측</h3>
+        <ul>
+          <li><span>신랑 <b data-todo="groom">이름</b></span><span class="contact__btns"><a class="btn btn--small" href="#" data-tel="">전화</a><a class="btn btn--small" href="#" data-sms="">문자</a></span></li>
+          <li><span>혼주 <b data-todo="groom-parent">이름</b></span><span class="contact__btns"><a class="btn btn--small" href="#" data-tel="">전화</a><a class="btn btn--small" href="#" data-sms="">문자</a></span></li>
+        </ul>
+        <h3>신부측</h3>
+        <ul>
+          <li><span>신부 <b data-todo="bride">이름</b></span><span class="contact__btns"><a class="btn btn--small" href="#" data-tel="">전화</a><a class="btn btn--small" href="#" data-sms="">문자</a></span></li>
+          <li><span>혼주 <b data-todo="bride-parent">이름</b></span><span class="contact__btns"><a class="btn btn--small" href="#" data-tel="">전화</a><a class="btn btn--small" href="#" data-sms="">문자</a></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. 마음 전하실 곳 -->
+    <section class="section" id="account">
+      <p class="eyebrow reveal">GIFT</p>
+      <h2 class="title reveal">마음 전하실 곳</h2>
+      <p class="body-text reveal">
+        참석이 어려우신 분들을 위해<br>
+        계좌번호를 안내드립니다.<br>
+        보내주시는 마음에 깊이 감사드립니다.
+      </p>
+      <details class="acc reveal">
+        <summary>신랑측 계좌번호</summary>
+        <ul>
+          <li>
+            <div><small>신랑</small><strong data-todo="acc">은행 000-0000-0000-00</strong><span>예금주</span></div>
+            <button class="btn btn--small" type="button" data-copy="">복사</button>
+          </li>
+          <li>
+            <div><small>혼주</small><strong data-todo="acc">은행 000-0000-0000-00</strong><span>예금주</span></div>
+            <button class="btn btn--small" type="button" data-copy="">복사</button>
+          </li>
+        </ul>
+      </details>
+      <details class="acc reveal">
+        <summary>신부측 계좌번호</summary>
+        <ul>
+          <li>
+            <div><small>신부</small><strong data-todo="acc">은행 000-0000-0000-00</strong><span>예금주</span></div>
+            <button class="btn btn--small" type="button" data-copy="">복사</button>
+          </li>
+          <li>
+            <div><small>혼주</small><strong data-todo="acc">은행 000-0000-0000-00</strong><span>예금주</span></div>
+            <button class="btn btn--small" type="button" data-copy="">복사</button>
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 10. 마무리 -->
+    <section class="section section--sand closing" id="closing">
+      <figure class="photo reveal">
+        <img src="assets/img/05.webp" width="1024" height="1536" alt="손을 잡고 나란히 서 있는 신랑 신부" loading="lazy">
+      </figure>
+      <p class="body-text reveal">
+        바쁘신 가운데 걸음해 주셔서<br>
+        진심으로 감사드립니다.
+      </p>
+      <button class="btn reveal" type="button" id="shareBtn">청첩장 링크 복사</button>
+      <p class="footer">© <span data-todo="footer">신랑 &amp; 신부</span></p>
+    </section>
+
+  </main>
+</div>
+
+<!-- 화면 모서리 도구 -->
+<div class="tools" aria-label="보기 도구">
+  <button class="tool" type="button" id="bgmBtn" aria-pressed="false" aria-label="배경음악 켜기" title="배경음악">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm11-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z"/></svg>
+  </button>
+  <button class="tool tool--text" type="button" id="fontBtn" aria-pressed="false" aria-label="글자 크게 보기" title="글자 크기">가</button>
+</div>
+<audio id="bgm" src="assets/audio/bgm.mp3" loop preload="none"></audio>
+
+<!-- 갤러리 확대 보기 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <button class="lightbox__close" type="button" aria-label="닫기">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="이전 사진">‹</button>
+  <img class="lightbox__img" id="lightboxImg" alt="">
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="다음 사진">›</button>
+  <p class="lightbox__count" id="lightboxCount"></p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
